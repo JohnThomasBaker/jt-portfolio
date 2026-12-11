@@ -45,6 +45,11 @@ const musicStructuredData = {
       </div>
     </header>
 
+    <section class="piece-section" aria-labelledby="about-heading">
+      <h2 id="about-heading">About the piece</h2>
+      {piece.description.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+
     {!piece.image.endsWith("work-placeholder.svg") && (
       <img class="piece-artwork" src={piece.image} alt="" loading="eager" />
     )}
@@ -69,11 +74,6 @@ const musicStructuredData = {
         </div>
       </section>
     )}
-
-    <section class="piece-section" aria-labelledby="about-heading">
-      <h2 id="about-heading">About the piece</h2>
-      {piece.description.map((paragraph) => <p>{paragraph}</p>)}
-    </section>
 
     {piece.media.length > 0 && (
       <section class="piece-section" aria-labelledby="media-heading">
@@ -107,14 +107,14 @@ const musicStructuredData = {
     .piece-author { margin: .2rem 0 .35rem; color: var(--tone-plum) !important; }
     .piece-header h1 { margin: 0; font-size: clamp(1.56rem, 4.2vw, 3.12rem); text-align: left; }
     .piece-instrumentation { margin: .5rem 0 0; color: var(--tone-slate) !important; font-style: italic; }
-    .piece-artwork { display: block; width: min(100%, 720px); height: auto; margin-top: 2rem; }
+    .piece-artwork { display: block; width: min(100%, 560px); height: auto; margin: 2rem auto 0; }
     .piece-section { margin-top: 3rem; }
     .piece-section h2 { margin: 0 0 .75rem; text-align: left; }
     .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
     .media-grid figure { margin: 0; }
     .media-grid iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
     .media-grid figcaption { margin-top: .4rem; }
-    .performance-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .performance-gallery { display: grid; width: min(100%, 620px); margin: 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .performance-gallery figure { min-width: 0; margin: 0; }
     .performance-gallery.is-feature-last figure:last-child { grid-column: 1 / -1; width: 88%; justify-self: center; }
     .performance-gallery.is-portrait-pair { grid-template-columns: repeat(2, minmax(0, 320px)); justify-content: center; align-items: start; }
